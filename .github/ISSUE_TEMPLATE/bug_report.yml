@@ -1,0 +1,106 @@
+name: Bug report
+description: Report an installation or application issue without sharing personal or medical data.
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use this form for non-sensitive bug reports only.
+        Do not include names, phone numbers, account identifiers, medical records, prescriptions, access tokens, or other personal data.
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: The version displayed in the application, for example 1.0.0.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: build_number
+    attributes:
+      label: Build number
+      description: The build number shown in the application or release manifest.
+      placeholder: "Use the exact displayed value"
+    validations:
+      required: true
+  - type: input
+    id: device_model
+    attributes:
+      label: Device manufacturer and model
+      placeholder: "For example, Samsung Galaxy ..."
+    validations:
+      required: true
+  - type: input
+    id: android_version
+    attributes:
+      label: Android version
+      placeholder: "For example, Android 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: install_channel
+    attributes:
+      label: Installation channel
+      options:
+        - Production APK
+        - Beta APK
+        - PWA
+        - Debug or preview build
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the issue and the screen or action where it occurred.
+      placeholder: "A concise description..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the minimum steps needed to reproduce the issue.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_result
+    attributes:
+      label: Expected result
+      placeholder: "What should have happened?"
+    validations:
+      required: true
+  - type: dropdown
+    id: checksum_status
+    attributes:
+      label: SHA-256 verification
+      description: Check the downloaded file against the manifest before installation.
+      options:
+        - Verified — digest matches
+        - Not checked
+        - Failed — digest does not match
+        - Not applicable (PWA)
+    validations:
+      required: true
+  - type: textarea
+    id: checksum_details
+    attributes:
+      label: Checksum details (optional)
+      description: For a mismatch, provide the expected and observed digest only. Do not attach private files.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: extra_context
+    attributes:
+      label: Additional non-sensitive context
+      description: Remove identifiers and personal or medical details from logs and screenshots.
+      render: text
+    validations:
+      required: false
